@@ -1,16 +1,73 @@
-# React + Vite
+# Todo App (React + Redux Toolkit)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and clean Todo application built with **React** and **Redux Toolkit**.  
+It supports adding, deleting, and editing todos with a clear separation between UI state and global state.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Add new todos
+- Delete existing todos
+- Edit todo text inline
+- Global state management using Redux Toolkit
+- Local UI state for editing (best practice)
+- Clean and minimal UI using Tailwind CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Architecture Overview
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Redux Toolkit**
+  - Stores the final todo data
+  - Handles add, update, and delete operations
+- **React UI**
+  - Manages temporary editing state
+  - Dispatches updates only when the user saves changes
+
+> Editing state (input text, edit mode) is intentionally kept out of Redux.
+
+---
+
+## Redux Slice Logic
+
+The todo slice manages:
+- `addTodo`
+- `removeTodo`
+- `updateTodo`
+
+Each todo is uniquely identified using an `id`, ensuring safe updates and deletions.
+
+---
+
+## Editing Logic (Frontend)
+
+- Clicking **Edit** switches the todo into edit mode
+- Text input is controlled using local component state
+- **Save** dispatches an update to Redux
+- **Cancel** discards changes without touching Redux
+
+This avoids unnecessary global state updates.
+
+---
+
+## Tech Stack
+
+- React
+- Redux Toolkit
+- React Redux
+- Tailwind CSS
+
+---
+
+ ## Key Concepts Used
+
+- createSlice
+- useSelector
+- useDispatch
+- Immutable updates via Immer
+- Controlled inputs
+- Conditional rendering
+
+Author
+Shikhar Kant Tiwari
